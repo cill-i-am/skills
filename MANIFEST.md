@@ -64,6 +64,7 @@ Current core-standard emphasis:
 These support planning and delivery in either declared mode. Install the capabilities a project uses. Skills that read or write work records use the shared selection references in `workflow-setup`; CI, debugging, review, and other self-contained tasks do not require a tracker.
 
 - `workflow-setup`
+- `hill-climb`: keep only improvements proven by locked checks, in an isolated checkout.
 - `to-prd`
 - `to-issues`
 - `triage`

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hill Climb"
+  short_description: "Keep only improvements proven by locked checks"
+  default_prompt: "Use $hill-climb to improve this goal in a disposable checkout, with a locked test or benchmark."
