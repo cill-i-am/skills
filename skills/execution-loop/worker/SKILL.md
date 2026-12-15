@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Implement one ready work item through a verified delivery slice and a reviewable PR.
+description: Implement and verify one ready work item using the project’s authorized delivery route.
 ---
 
 # Worker
@@ -13,10 +13,12 @@ Use `worktree-isolation` when the assignment needs an isolated lane. Preserve th
 
 Build the smallest complete outcome through real seams. Use relevant engineering, debugging, and simplification skills as the changed surface warrants. Exercise the actual changed behavior early, then map acceptance claims to focused tests, runtime/artifact proof, or an explicit unproven external gate.
 
-Open or update the requested PR once a meaningful result is reviewable. Fix reproducible in-scope implementation, test, CI, and review defects without restarting authorization. Changes to scope, product meaning, destructive effects, or external actions still need the applicable authority.
+Use the delivery route authorized for this task and repo, including a primary PR route. Check the exact head and required gates. If blocked, use only an authorized fallback; otherwise report the verified local head and blocker. Verify the selected destination and distinguish an open PR from a merge.
+
+For a PR, open or update it once a meaningful result is reviewable. Fix reproducible in-scope implementation, test, CI, and review defects without restarting authorization. Changes to scope, product meaning, destructive effects, or external actions still need the applicable authority.
 
 Prepare the exact implementation head, scope, evidence, finding dispositions, and remaining risks for the project's review/acceptance owner. `production-ready` can aggregate that evidence; it does not create another review stack. Use `ci-watch` only when assigned the PR's next check, reusing an existing watcher.
 
-Update the authoritative work item within delegated authority, following the selected mode's concurrency and publication rules. Keep detailed code/check evidence in the PR and link it. Do not mark a repository item done before its declared acceptance event or claim that an unpublished local edit changed shared state.
+Update the authoritative work item within delegated authority, following the selected mode's concurrency and publication rules. Link the detailed evidence for the selected route, such as a PR or a verified commit and its checks. Do not mark a repository item done before its declared acceptance event or claim that an unpublished local edit changed shared state.
 
-Continue until the requested delivery outcome is verified and reviewable, or a concrete unresolved scope, authority, provenance, or external dependency prevents it. Report the exact head, proof, record/PR publication state, and any remaining action with its owner.
+Continue until the requested delivery outcome is verified and reviewable, or a concrete unresolved scope, authority, provenance, or external dependency prevents it. Report the exact head, proof, publication state, and any remaining action with its owner.
