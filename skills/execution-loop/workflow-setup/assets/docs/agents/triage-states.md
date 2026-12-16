@@ -25,7 +25,7 @@ Before marking an issue `Ready`, verify:
 - proof-of-outcome expectations name the real seam;
 - external, destructive, credential, provider, customer-data, or human gates
   are explicit;
-- scope fits one delivery owner and normally one PR.
+- scope fits one delivery owner and one independently verifiable delivery slice.
 
 A Ready issue is normally the worker's plan. Do not require a second planning
 phase or default pre-edit reviewer. Record the orchestrator's Tier A, B, or C

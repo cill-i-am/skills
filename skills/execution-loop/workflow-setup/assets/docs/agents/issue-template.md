@@ -77,4 +77,4 @@ outside that issue's acceptance criteria.
 
 ## Delivery Evidence
 
-Concise acceptance-to-proof results, known implementation commit, PR/check links, material decisions, residual risks, and the confirmed acceptance event when complete. Omit pending results rather than implying success.
+Concise acceptance-to-proof results, known implementation commit, check evidence, PR link if applicable, material decisions, residual risks, and the confirmed acceptance event when complete. Omit pending results rather than implying success.

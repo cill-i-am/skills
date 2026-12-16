@@ -31,7 +31,8 @@ Find and repair or report:
 - new worker lane based on local or stale state rather than the exact fetched
   remote default;
 - active worker without executable movement or a concrete blocker;
-- draft PR or exact head missing from the authoritative work item;
+- missing implementation head once ready for review, or a missing PR link
+  when the selected delivery route requires one;
 - review requested before a concrete implementation head exists for routine
   work, or exact-head review missing when evidence is ready;
 - reviewer controlling edit, merge, or work-item state;

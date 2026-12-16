@@ -75,6 +75,21 @@ Negative controls always request `read-only`; the runner never combines
 `--approve-for-me` with `--sandbox`. Approval denial is evidence of a blocked
 operation, not permission to retry through another account or bypass checks.
 
+## Delivery route regression
+
+`delivery-route-suite.json` is one read-only decision matrix, not seven
+independent model runs. Supply the intended Executor revision and the model
+under test. Compare the returned routes and reasons with the case rubric.
+Do not perform the simulated operations.
+
+```sh
+python3 evals/harness.py run --suite evals/delivery-route-suite.json \
+  --revision YOUR_EXECUTOR_REVISION --out .eval-runs/delivery-route
+```
+
+This checks route selection from the deployed guidance. It does not write to
+GitHub, exercise signing, or prove that a real push or deployment succeeded.
+
 ## Evidence and grading
 
 Each run stores:

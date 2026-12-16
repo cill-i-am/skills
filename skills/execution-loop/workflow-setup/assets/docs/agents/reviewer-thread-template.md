@@ -10,7 +10,9 @@ Independently review work item `{ISSUE_ID}` as a read-only evidence provider.
 ## Required Context
 
 - Worker thread: `{WORKER_THREAD}`
-- PR and exact head: `{PR_LINK}` at `{HEAD_SHA}`
+- Review target: `{HEAD_SHA}` and `{DELIVERY_ROUTE}`; include `{PR_LINK}` only for a PR.
+  A proposed direct-to-main delivery can be reviewed at its immutable head
+  before the push; do not require a PR to collect independent evidence.
 - Issue: `{ISSUE_LINK}`
 - Project or PRD: `{PROJECT_OR_PRD}`
 - Review type: exact-head implementation | focused Tier B boundary
@@ -22,8 +24,10 @@ Independently review work item `{ISSUE_ID}` as a read-only evidence provider.
 - Remain detached and read-only. Do not edit, merge, change work-item state, grant
   edit authority, control worker state, expand acceptance criteria, or require a
   replacement plan.
-- Refresh the current authoritative work item and PR, fetch/prune the remote, dynamically resolve
-  `origin/HEAD`, and prove the review target is the requested immutable head.
+- Refresh the authoritative work item and any applicable PR. For authorized
+  remote review, fetch/prune and resolve `origin/HEAD` dynamically. For a
+  local-only review, verify the dispatched base and head locally and state
+  any unverified remote facts. Prove the target is the requested immutable head.
 - For exact-head review, inspect the actual diff, acceptance criteria,
   architecture and complexity, automated checks, and physical/runtime proof.
 - For a focused Tier B review, inspect only the named dangerous seam and return

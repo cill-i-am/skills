@@ -24,8 +24,8 @@ Keep record changes in the same scoped branch/PR as their related implementation
 
 ## Delivery And Completion
 
-The work item carries concise acceptance-to-proof results, blockers, PR links, reviewed implementation commit, and residual risks. Refer to a known implementation commit; do not try to embed the hash of the commit containing that reference into itself. Inspect later code changes before reusing its proof.
+The work item carries concise acceptance-to-proof results, blockers, PR links if applicable, reviewed implementation commit, and residual risks. Refer to a known implementation commit; do not try to embed the hash of the commit containing that reference into itself. Inspect later code changes before reusing its proof.
 
-Before merge, use `in-review` with the pending shipping decision. After an authorized merge or other defined acceptance event, the coordinator records the confirmed result and moves the item to `done` through the repository's authorized publication path. A separate small record update may be needed because the merge outcome was unknowable beforehand. If that update cannot yet be published, report the stale shared state and pending action instead of claiming it is current. Projects may define a different completion event, but it must be explicit and evidenced.
+Use `in-review` when an acceptance decision is pending. After the defined acceptance event (such as a verified push to `main` or an authorized PR merge), record the exact accepted result and move the item to `done` through the authorized publication path. A separate record update may be needed to record the observed event without self-reference. If that update cannot yet be published, report the stale shared state and next action instead of claiming it is current.
 
 Refresh PR/check state when reconciling work; PRs supply evidence and do not become a second manually maintained task tracker. Parent outcomes complete only when the combined claimed outcome is proven. Retain completed records and their links under the existing convention rather than deleting evidence or relocating files unnecessarily.

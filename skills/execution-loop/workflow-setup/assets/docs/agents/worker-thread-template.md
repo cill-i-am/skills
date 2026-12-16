@@ -15,6 +15,8 @@ Implement work item `{ISSUE_ID}` through the smallest proven vertical slice.
 - Worker worktree: `{WORKTREE_PATH}`
 - Topic branch: `codex/{ISSUE_ID}-{SLUG}`, created and owned by the worker
 - Relevant capability skills: `{SKILLS}`
+- Authorized delivery route and acceptance event: `{DELIVERY_ROUTE}`
+- Authorized PR fallback, if any: `{PR_FALLBACK}`
 - Genuine human/external gates: `{EXTERNAL_GATES}`
 
 ## Requirements
@@ -31,8 +33,11 @@ Implement work item `{ISSUE_ID}` through the smallest proven vertical slice.
   timeboxed review of the dangerous seam. Tier C gates only the external or
   irreversible effect when safe internal work is separable.
 - Build the smallest end-to-end tracer, use capability skills inside Build,
-  test through real seams, physically exercise the changed outcome, simplify,
-  and open a draft PR once the tracer works.
+  test through real seams, physically exercise the changed outcome, and
+  simplify. Prepare the exact head for review and use the selected route from
+  `execution-policy.md`: no draft PR for authorized direct-to-main or local-only
+  work; PR only for a PR-first route or an authorized branch-protection
+  fallback. A signing or authorization denial is not a fallback.
 - Fix reproducible in-scope implementation defects without requesting a new
   planning or authorization cycle.
 - Stop for a material product change, scope expansion, unsafe provenance,
@@ -41,5 +46,6 @@ Implement work item `{ISSUE_ID}` through the smallest proven vertical slice.
 ## Done Evidence
 
 Report the exact head and changed scope, acceptance-to-proof mapping, commands
-and results, physical/runtime evidence, draft PR, external gates, and residual
-risks. The orchestrator activates exact-head review and owns the final decision.
+and results, physical/runtime evidence, verified delivery state (PR link if
+applicable), external gates, and residual risks. The orchestrator activates
+exact-head review and owns the final decision.

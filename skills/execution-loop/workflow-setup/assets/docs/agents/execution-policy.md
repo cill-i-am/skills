@@ -21,16 +21,47 @@ The four workflow phases are:
    choose the risk tier, establish exact fetched-remote provenance, assign one
    delivery owner, and name genuine external or human gates.
 2. **Build:** implement the smallest end-to-end outcome, use capability skills
-   within the work, exercise a real seam early, simplify continuously, and open
-   a draft PR once a meaningful tracer works.
+   within the work, exercise a real seam early, and gather reviewable proof.
+   Follow the [delivery route](#delivery-route); only open or update a PR
+   when that route calls for one.
 3. **Verify:** review the exact implementation head, acceptance criteria,
    automated checks, and physical proof; classify findings; apply one focused
    correction pass for proven blockers.
-4. **Decide:** the orchestrator chooses to merge, accept residual risk, create a
-   follow-up, or ask the human for a genuine decision.
+4. **Decide:** the orchestrator verifies readiness for the selected route,
+   authorizes delivery when delegated, or records the remaining decision,
+   risk or follow-up.
 
 Review, CI, production-ready evidence, comments, and heartbeats inform these
 transitions. They do not own them.
+
+## Delivery Route
+
+The task and repository decide what may be published. This default selects a
+route; it grants no authority. Honor a read-only or local-only scope, an
+explicitly approved PR-first route, and any stricter repository rule.
+
+When publication is authorized and no other route is specified, push the
+verified head straight to `main` when `main` is the remote default and the
+repository permits direct pushes. Use a normal fast-forward push after
+checking the current remote head, required verification, signing and other
+applicable gates. No draft PR or PR ceremony on the direct route.
+
+If branch protection requires a PR, use a PR only when that fallback is
+authorized by the task or standing project policy and the branch/PR rules
+allow it. If there is no authorized fallback or the target is unresolved,
+keep the verified local state and report the blocker.
+
+A refused or unavailable signer, denied tool permission, or failed safety
+gate is not a PR fallback. Do not switch credentials, disable signing or
+use another route to bypass a denial. If `main` triggers deployment or another
+restricted effect, apply that gate before pushing. If a submission outcome is
+unclear, check the exact destination and head first. If still uncertain,
+report it without resubmitting.
+
+After an authorized push, read the remote head and relevant checks and
+report what actually landed. Distinguish a local commit, open PR, merged PR,
+published commit, and verified deployment. A push or green CI does not by
+itself establish deployment success.
 
 ## Ready Issues And Planning
 
@@ -58,9 +89,9 @@ investigation, code, or tests rather than a replacement plan.
 Risk tier is an orchestrator judgment, not a new form or status.
 
 - **Tier A — routine reversible work:** one worker begins immediately; no
-  pre-edit reviewer; build a tracer, gather physical proof, open a draft PR,
+  pre-edit reviewer; build a tracer, gather physical proof,
   obtain one exact-head review, make one focused correction if needed, then
-  decide.
+  decide through the authorized route.
 - **Tier B — high-risk internal work:** migrations, privacy/security boundaries,
   replay or idempotency, foundational public contracts, destructive cleanup,
   auth, or hard-to-reverse data meaning may receive one focused, timeboxed
@@ -79,8 +110,8 @@ Risk tier is an orchestrator judgment, not a new form or status.
 
 The worker owns implementation of one Ready issue. It may make in-scope
 technical decisions, use capability skills, write and revise tests, run physical
-probes, fix reproducible in-scope defects, simplify, update the draft PR, and
-address CI or review findings within scope without fresh authorization.
+probes, fix reproducible in-scope defects, simplify, update an authorized PR
+when applicable, and address CI or review findings within scope without fresh authorization.
 
 The worker stops when product meaning would change, the fix crosses issue
 scope, a destructive or external action lacks authority, a required use of credentials or real data lacks authorization, safe provenance cannot be established, or a genuine external
@@ -89,8 +120,9 @@ dependency is unavailable.
 ### Reviewer
 
 The reviewer is read-only and normally begins when there is a working diff,
-draft PR, immutable head, and executable evidence. It checks acceptance,
-correctness, simplicity, tests, and physical proof; reports concrete findings,
+immutable head, and executable evidence. A PR is required only on a PR route.
+The reviewer checks acceptance, correctness, simplicity, tests, and physical
+proof; reports concrete findings,
 recommended disposition, confidence, and residual risk.
 
 The reviewer does not grant edit authority, control worker state, expand

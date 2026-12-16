@@ -15,7 +15,7 @@ Reuse the declared container. Ask for a missing team or Project choice only when
 
 Keep decision issues distinct from implementation work. A research answer or resolved decision may unblock a PRD without completing a delivery outcome. Refresh blockers before readiness or dispatch; apply the live state matching the project's readiness rules rather than assuming a status spelling.
 
-The delivery owner updates the issue's implementation head, PR link, acceptance proof, and material blockers within delegated authority. Use links to detailed PR/check evidence. Change completion state only after the claimed outcome and authorized shipping decision are established; a green check alone is insufficient.
+The delivery owner updates the issue's implementation head, PR link if applicable, acceptance proof, and material blockers within delegated authority. Link the checks and the authorized route’s evidence. Change completion state only after the claimed outcome and authorized shipping decision are established; a green check alone is insufficient.
 
 Use existing authorization for the requested Linear changes. A read-only request produces recommendations without comments, status changes, or new issues. Record a material decision once rather than posting a comment for every poll. Keep unrelated GitHub, deployment, task-creation, and external-message authority separate.
 
