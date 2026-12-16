@@ -12,12 +12,14 @@ Use subagents as bounded support, not as authority owners. One delivery owner re
 - bounded codebase investigation
 - isolated reproduction or debugging help
 - read-only spec, security, architecture, or simplicity review
-- cheap read-only Browser or runtime smoke checks for UI-facing PRs
+- read-only browser or runtime checks for user-facing changes
 - independent implementation subtask with a clear file owner
 - CI failure triage where multiple checks can be inspected in parallel
 
-Do not use subagents when the task needs continuous user conversation, broad
-system judgment, or concurrent edits to the same files.
+For broad system decisions, delegate independent assessments and require
+evidence for the trade-offs. Keep the user conversation and final decision
+with the accountable owner. Honor the requested model and effort; report
+unavailability instead of switching silently.
 
 ## Prompt Shape
 

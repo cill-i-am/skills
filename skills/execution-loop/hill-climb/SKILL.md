@@ -69,15 +69,10 @@ Your order of work:
 3. Get the tools, compute, and reference material the climb needs.
 4. When progress slows, find what slows it and fix that.
 
-I start a climb and leave. I don't read the thread while it works. I come
-back when it asks me something or when it is done. Work for that:
-
-- Don't stop to give updates. The only messages I read are the card, a
-  question I must answer, and the report.
-- Ask with the harness's question tool (`AskUserQuestion` in Claude Code,
-  `request_user_input` in Codex), so the thread shows it needs me. Without
-  one, end the turn with the question.
-- Keep the state on disk (`status`, `notes.md`), not in chat.
+Keep the current goal, evidence and next step on disk (`status`, `notes.md`)
+so an interrupted run can resume. Give progress updates at the requested
+cadence without pausing work. Use the available question tool for decisions
+that genuinely need the user.
 
 Wall-clock time is the cost I care about. Finish as fast as the goal
 allows: a small goal in minutes, a hard one in as many hours as it keeps
@@ -140,15 +135,10 @@ check stays small.
 
 ## Helpers
 
-If the harness can start subagents, use them to work in parallel. Pick each
-helper's model by the job, from the models the harness offers. Don't
-hard-code a name:
-
-| Tier | Example | Use it for |
-| --- | --- | --- |
-| Fast | the cheapest model, like a Haiku or mini class | Reading code, finding harnesses, summarizing logs |
-| Mid | a Sonnet class model | Proposing next ideas from the profile and the log |
-| Frontier | the strongest model, like an Opus class | The blocker review and the final review |
+When delegation is authorized, use independent helpers for work that can
+run in parallel. Honor the requested model and effort. If unavailable,
+report it rather than silently switching; continue separable work within
+the user's instructions.
 
 - **Only you write in the climb tree.** `try` resets it, so a helper that
   edits it loses its work. A helper may read, or draft a fix in its own
@@ -159,19 +149,19 @@ hard-code a name:
   "up to 5 ideas, each with file:line and an expected gain, under 200 words".
   Ask for conclusions, not file dumps.
 - **Use as many as help.** Start one per independent question, all at once.
-  Use the cheapest tier that can answer it. Don't start a helper for
-  something two of your own tool calls can do.
-- No subagents in this harness: do the same work inline.
+  Give each an independent question and one owner for its result.
+- If delegation is required but unavailable, report the gap. Otherwise do the
+  same work inline.
 
 Good moments for helpers:
 
-- **Setup:** fast explorers map the code path, the tests, and any harness
+- **Setup:** explorers map the code path, the tests, and any harness
   while you start the install.
-- **Each long check:** mid helpers read the log, `notes.md`, and the profile,
+- **Each long check:** helpers read the log, `notes.md`, and the profile,
   each from a different angle, and return the next ideas ranked by expected
   gain.
-- **PLATEAU:** frontier helpers do the blocker review with a fresh view.
-- **Before the report:** frontier helpers review the whole branch diff, for
+- **PLATEAU:** independent helpers do the blocker review with a fresh view.
+- **Before the report:** independent helpers review the whole branch diff, for
   example one for correctness and one for what the change could break (see
   "Keep everything working").
 
@@ -236,11 +226,10 @@ Test the check before you trust it. Run these in one call where you can:
   step under 2 minutes before the card. Use a sample or a count per step,
   and the full suite or the timed run as a guard or the holdout. Recipes
   are under "Fast checks" in `references/checks.md`. If `init` still warns
-  that a step is slow, say why on the card's Budget line.
+  that a step is slow, record the reason with the run limits.
 - **The bar is reachable.** Work out the floor: the best each goal can reach
   with the current design. If a bar sits below its floor, put that in the
-  card under "Needs your answer" with a bar you can reach, or the design
-  change that would lower the floor.
+  card with evidence of the floor and the change needed to reach the bar.
 
 **Audits and open goals.** Before init, list what the goal covers, as
 scenarios in `.hill-climb/<name>/notes.md`. Send helpers to find bugs, one
@@ -264,49 +253,18 @@ Anything else uncommitted stops init.
 
 ## 3. The card
 
-Send me one message with the card filled in and nothing else to decide. Send
-it as Markdown, not in a code block, so it renders. Use this layout:
+Record the goal, baseline, target, check, guards, locked inputs, holdout
+(if any), limits and stopping condition so the result can be reproduced.
+Include nondefault settings and unresolved decisions that affect the outcome.
+If the user supplied no bar, choose a defensible, measurable target within
+scope; do not silently lower a requested target.
 
-> ### Climb card: `build-speed`
-> **Goal:** cold build of the app 2x faster, same output
->
-> | Score | Now | Bar |
-> | --- | --- | --- |
-> | Median build seconds, lower is better | **47.0s** | **23.5s** (2x) |
->
-> | Setting | Recommended | Default | Why |
-> | --- | --- | --- | --- |
-> | Check | `./scripts/bench-build.sh` | none | Builds from clean, prints seconds |
-> | Kit | new | none | No saved kit fits |
-> | Runs per score | **3** | 1 | Score drifts 1.2s between runs |
-> | Paired | **yes** | no | Shared machine, so old and new run in turns |
-> | Min gain | **3%** | 0 | Above the drift, so luck can't win |
-> | Guards | `npm test`, `npm run typecheck` | none | Faster must still be correct |
-> | Holdout | 3 of the 12 sample apps | none | Catches overfitting |
-> | Locked | `scripts/bench-build.sh`, `test/`, `samples/` | none | So no step can edit the check |
-> | Timeout | 1800s | 1800s | |
-> | Budget | no limit | no limit | About 2 min a step, so 40 steps is about 1.5 hours |
-> | After the bar | **stop** | stop | |
-> | Branch | `climb/build-speed` | `climb/<name>` | One commit per kept step |
->
-> **Needs your answer:** none
->
-> Reply **go** to start, or change a line, like "runs 5".
-
-Bold a recommendation that differs from the default. Keep each "Why" to a few
-words, and leave it empty when the default is fine. Fill every line with your
-best guess. List a line under "Needs your answer" only when I must confirm it.
-If I named a goal but no bar, propose one that is ambitious and checkable,
-like "2x faster" or "every sample matches".
-
-My reply "go" approves the card, the branch, and the commits on it. Ask for
-it with the question tool. If I already approved ahead, like "yolo" or "full
-send", don't send the card. Put it at the top of the report, and start at
-once. After that, do not ask me anything you
-can find out or decide yourself.
-
-If I have no single goal, don't invent one. Ask what I wish existed, and offer
-the most tedious useful task you can see in the repo.
+When the goal, check and authority for an isolated local climb (including
+its branch and commits) are clear, start without requesting a second go-ahead.
+Keep the card with the run. Respect any requested review or pause. If a
+decision changes scope, needs permission, or the goal cannot be inferred,
+ask only about that part. Continue independent authorized checks. A local
+climb does not authorize publication, private-data use, spend, or deployment.
 
 Then start it:
 
@@ -403,7 +361,7 @@ kept step that breaks something no guard checks. Close that gap:
   If the only fix gives up that step's gain, `git revert` the step's commit
   and run `relock --why "reverted step N: broke X"` to measure the new best.
 - **Final review.** Before the report, review `git diff <start>..HEAD` as a
-  whole, or have a frontier helper do it with a fresh context. Look for
+  whole, or have an independent helper do it with a fresh context. Look for
   removed tests, swallowed errors, a feature turned off, a changed default,
   and data or API changes. Fix what you find with `try --fix`. Fixes made
   after a review, including PR review, change the code: run the check and
@@ -452,34 +410,12 @@ not 40"), never a new goal.
 
 ## The report
 
-This is the message I read when I come back. Make it scannable in ten
-seconds: a headline, one table, short bullets, no paragraphs. Use this layout:
-
-> ### Climb `build-speed`: bar reached
-> **47.1s → 18.7s**, 2.5x faster (bar 23.5s, reached at step 41)
->
-> | | |
-> | --- | --- |
-> | Holdout | 51.0s → 20.2s, moved with the score |
-> | Steps | 19 kept of 52 |
-> | Safety | Guards passed on every kept step. Full suite and final review clean |
-> | Time | 1h 50m, about 2 min a step |
-> | Branch | `climb/build-speed`, 19 commits |
->
-> **What worked**
-> - Incremental type cache: −12s
-> - Parallel emit: −9s
->
-> **Tried and undone** (never landed)
-> - swc swap: broke 3 guards
->
-> **Your move**
-> - Review: `git log --oneline 1a2b3c4..climb/build-speed`
-> - Next climb: cache `node_modules` in the bench (check 2 min → about 35s)
-
-The headline status is one of: bar reached, budget spent, stuck, holdout
-disagrees, needs you. Put the biggest wins first, with what each one gained.
-Keep each section to 3 bullets. Skip a section with nothing in it.
+Report the result against the goal in the requested format. Include the
+measured baseline, best result and target, guard and holdout outcomes, any
+unverified claim, and the branch or artifact to inspect. If short of the
+target, distinguish a limit, stalled improvement, failed holdout, or missing
+authority. State what could change the result. Do not equate a better proxy
+score with a verified improvement for the user.
 
 Before the report, delete `.hill-climb/<name>/data/` and anything else big
 you made, and run `python3 "$CLIMB" save` so the kit holds the final check

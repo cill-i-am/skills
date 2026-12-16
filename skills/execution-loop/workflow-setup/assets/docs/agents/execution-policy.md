@@ -12,8 +12,8 @@ Role and capability skills work within that authority. Templates describe artifa
 ## Delivery Contract
 
 The default is one Ready issue, one delivery owner, zero or one compact
-execution note, one implementation, one independent exact-head review, one
-focused correction pass when needed, and one orchestrator shipping decision.
+execution note, one implementation, independent exact-head review, verified
+corrections as needed, and one orchestrator shipping decision.
 
 The four workflow phases are:
 
@@ -25,8 +25,10 @@ The four workflow phases are:
    Follow the [delivery route](#delivery-route); only open or update a PR
    when that route calls for one.
 3. **Verify:** review the exact implementation head, acceptance criteria,
-   automated checks, and physical proof; classify findings; apply one focused
-   correction pass for proven blockers.
+   automated checks, and physical proof. Fix proven in-scope blockers and
+   recheck the affected behavior and changed head. Continue until acceptance
+   is demonstrated or a real gate or agreed limit is reached. If a repair
+   fails, investigate the cause or change the approach; do not loop blindly.
 4. **Decide:** the orchestrator verifies readiness for the selected route,
    authorizes delivery when delegated, or records the remaining decision,
    risk or follow-up.
@@ -90,8 +92,8 @@ Risk tier is an orchestrator judgment, not a new form or status.
 
 - **Tier A — routine reversible work:** one worker begins immediately; no
   pre-edit reviewer; build a tracer, gather physical proof,
-  obtain one exact-head review, make one focused correction if needed, then
-  decide through the authorized route.
+  correct in-scope failures and obtain current exact-head review before
+  deciding through the authorized route.
 - **Tier B — high-risk internal work:** migrations, privacy/security boundaries,
   replay or idempotency, foundational public contracts, destructive cleanup,
   auth, or hard-to-reverse data meaning may receive one focused, timeboxed

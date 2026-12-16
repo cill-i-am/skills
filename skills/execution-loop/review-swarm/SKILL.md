@@ -24,7 +24,7 @@ Read the closest repo instructions and the relevant spec or authoritative work i
 
 ## Review Lenses
 
-Use subagents in parallel when available and useful; otherwise run the same lenses yourself.
+Use authorized subagents in parallel where useful; respect the requested model and any required independent review. Without a delegation requirement, the same lenses can be checked locally.
 
 - **Intent and regression:** does the diff satisfy the spec without extra drift?
 - **Security and privacy:** are auth, authorization, secrets, trust boundaries, and sensitive data handled safely?
@@ -43,7 +43,7 @@ Assign each subagent one lens or one clearly bounded scope. Do not run several a
 
 Add a runtime verification lens when the diff touches frontend/UI, routes, forms, auth/session flows, navigation, preview/build config, or when the worker or acceptance criteria claim visible behavior changed.
 
-Use a cheap, fast read-only subagent when available; otherwise run the probe yourself. Prefer the in-app Browser for local or preview targets. Use focused unit, component, or route tests when they are the narrower proof. Do not edit files or mutate production/provider state. If a flow would write external data, stop and report the blocked verification path.
+Use a read-only reviewer under the requested model and effort. If unavailable, report the gap; run the probe yourself only when the assignment permits it. Prefer the in-app Browser for local or preview targets. Use focused unit, component, or route tests when they are the narrower proof. Do not edit files or mutate production/provider state. If a flow would write external data, stop and report the blocked verification path.
 
 Keep the probe small:
 
