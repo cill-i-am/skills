@@ -312,7 +312,9 @@ Comments explain invariants, trade-offs, safety, and non-obvious domain rules. A
 
 This section is loaded with TypeScript contracts for now; split it into a disclosed toolchain reference only if Vite+/toolchain detail grows beyond what ordinary TypeScript-contract work needs.
 
-For new TypeScript projects, prefer Vite+ as formatter/linter/type checker/test runner/task interface.
+For new TypeScript projects, prefer Vite+ as formatter/linter/test runner/task interface and TSRS for standalone no-emit type checking. Use the tested `tsrs@7.1.0` as an exact devDependency with a committed lockfile; for example, `"typecheck": "tsrs -p tsconfig.json --noEmit"`. Keep checking local and CI through the repository's canonical package scripts. No runtime dependency is needed.
+
+Keep the established `tsc` build, declaration emission, project-reference workflows, and any Effect compiler-plugin/language-service diagnostics (including their patched compiler or dedicated diagnostic command). TSRS does not replace those checks: preserve them even when the ordinary no-emit check moves to TSRS. If they cannot be separated safely, retain the original compiler check. Before migrating an existing check or changing the tested version, compare the actual command, included projects, positive checks and intentionally invalid TypeScript/Effect fixtures (including exit-status contracts); keep the original path if diagnostics or build/consumer compatibility differ. Benchmark elapsed time, CPU and peak RSS rather than assume a gain.
 
 Use the repository's canonical static-check and test commands. In Vite+ projects:
 

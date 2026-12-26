@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Apply TypeScript conventions for domain models, boundaries, errors, and module design.
+description: Apply TypeScript conventions for domain models, boundaries, errors, module design, and project toolchain defaults.
 ---
 
 # TypeScript Conventions
@@ -22,7 +22,7 @@ Use topic references when a concrete question needs detail. They describe design
 | Dependencies, interfaces, adapters           | [Modules](DESIGNING_MODULES.md)                 |
 | Cancellation, transactions, retries          | [Async workflows](ASYNC_AND_WORKFLOWS.md)       |
 | Meaningful tests and runtime evidence        | [Testing](TESTING_AND_VERIFICATION.md)          |
-| Type escape hatches and public contracts     | [TypeScript](TYPESCRIPT_CONTRACTS.md)           |
+| Type contracts and project toolchain         | [TypeScript](TYPESCRIPT_CONTRACTS.md)           |
 | Workers, Durable Objects, storage, queues    | [Cloudflare](CLOUDFLARE_ARCHITECTURE.md)        |
 | Effect integration                           | [Effect conventions](EFFECT.md)                 |
 | Meaning of a standard's term                 | [Vocabulary](VOCABULARY.md)                     |
