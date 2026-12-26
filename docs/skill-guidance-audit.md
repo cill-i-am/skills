@@ -27,8 +27,8 @@ Across the initial 17 ported `SKILL.md` files, entrypoint words fall from **15,7
 | [tdd](../skills/core-standards/tdd/SKILL.md) | 802 → 167 | Test observable behavior through real seams; avoid requiring TDD for every reversible edit. |
 | [tech-spec](../skills/core-standards/tech-spec/SKILL.md) | 1394 → 204 | Write only the contracts, decisions, and evidence implementation needs; avoid a fixed expansive template. |
 | [ci-watch](../skills/execution-loop/ci-watch/SKILL.md) | 570 → 220 | Follow the current head, reuse one watcher, repair authorized failures, and create monitoring only when requested. |
-| [simplify](../skills/execution-loop/simplify/SKILL.md) | 340 → 121 | Remove complexity that serves no current behavior; eliminate fixed pass counts and mandatory output forms. |
-| [systematic-debugging](../skills/execution-loop/systematic-debugging/SKILL.md) | 476 → 169 | Use causal evidence and the narrowest useful reproduction; continue through authorized fixes. |
+| [simplify](https://github.com/cill-i-am/skills/blob/3030df499f4ba72a48556334ad8d80bd7ed31792/skills/execution-loop/simplify/SKILL.md) | 340 → 121 | Remove complexity that serves no current behavior; eliminate fixed pass counts and mandatory output forms. |
+| [systematic-debugging](https://github.com/cill-i-am/skills/blob/3030df499f4ba72a48556334ad8d80bd7ed31792/skills/execution-loop/systematic-debugging/SKILL.md) | 476 → 169 | Use causal evidence and the narrowest useful reproduction; continue through authorized fixes. |
 | [worktree-isolation](../skills/execution-loop/worktree-isolation/SKILL.md) | 599 → 280 | Preserve existing work and requested starting points; fetch a fresh base when needed without rewriting active branches. |
 | [alchemy](../skills/infrastructure/alchemy/SKILL.md) | 941 → 305 | Version-aware infrastructure edits; conditional provider references; reuse authorization while checking real deploy effects. |
 | [grilling](../skills/planning/grilling/SKILL.md) | 851 → 195 | Resolve consequential questions without a fixed interview format or a second permission step for authorized follow-through. |

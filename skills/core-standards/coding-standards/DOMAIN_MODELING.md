@@ -182,7 +182,7 @@ function changeBillingEmail(input: Partial<Account>) {}
 
 ## State machines
 
-Prefer legal states by construction:
+When prior events determine what the app or domain can do next, use an explicit typed state machine. Use [Cloudflare Workflows](CLOUDFLARE_ARCHITECTURE.md) for durable multi-step execution where it fits. Model-test meaningful observable transitions, including rejection or recovery, against the real boundary.
 
 ```ts
 type Invoice =

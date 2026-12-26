@@ -1,4 +1,4 @@
 interface:
   display_name: "Deep Research"
-  short_description: "Research a decision with cited evidence"
-  default_prompt: "Use $deep-research to answer the research question with primary evidence and clear uncertainty."
+  short_description: "Write a research brief or investigate a decision"
+  default_prompt: "Use $deep-research for a standalone brief when requested, or report findings with primary evidence and explicit uncertainty."

@@ -310,7 +310,7 @@ Comments explain invariants, trade-offs, safety, and non-obvious domain rules. A
 
 ## Toolchain
 
-This section is loaded with TypeScript contracts for now; split it into a disclosed toolchain reference only if Vite+/toolchain detail grows beyond what ordinary TypeScript-contract work needs.
+Run type-aware Oxlint with compiler diagnostics (`--type-aware --type-check` or the supported equivalent). Use Ultracite's Oxlint core and targeted Landmines rules such as `no-fixed-sleep` and `no-flake-masking`. Verify the actual lint command rejects an unhandled promise, a type error and a masked test failure.
 
 For new TypeScript projects, prefer Vite+ as formatter/linter/test runner/task interface and TSRS for standalone no-emit type checking. Use the tested `tsrs@7.1.0` as an exact devDependency with a committed lockfile; for example, `"typecheck": "tsrs -p tsconfig.json --noEmit"`. Keep checking local and CI through the repository's canonical package scripts. No runtime dependency is needed.
 

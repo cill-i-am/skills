@@ -108,8 +108,8 @@ Use stack and infrastructure skills inside that loop as needed:
 - [xstate-effect](skills/stack/xstate-effect/SKILL.md) for Effect-first statecharts,
   actor lifecycles, approvals, UI workflows, and testing through `@xstate/effect`.
 - `alchemy` for infrastructure, local dev, CI stages, and deployment.
-- `simplify`, `systematic-debugging`, `review-swarm`, and
-  `subagent-execution` as helper skills during implementation and review.
+- `subagent-execution` for delegated work. Ask directly for debugging or
+  simplification. Use `code-review` for broader read-only reviews.
 - `independent-checker` for focused, read-only runtime/evidence verification of high-risk claims, not another gate for routine changes.
 
 The [Effect v4 skill](skills/stack/effect-v4/SKILL.md) includes focused references,
@@ -124,8 +124,8 @@ calls for them:
 
 - `be-ambitious` to deepen a task with expert methods, primary sources, and an
   external check, then rewrite its prompt without expanding scope.
-- `research-prompt`, `deep-research`, and `youtube-transcript` for source-backed
-  investigation and transcript extraction.
+- `deep-research` for a standalone research brief or cited investigation,
+  and `youtube-transcript` for transcript extraction.
 - `psychopomp` for Rust motion graphics and source-grounded architecture or PR
   explainers; see its [renderer installation guide](skills/personal/psychopomp/references/install.md).
 - `teach`, `handoff`, `setup-help`, `cyber-audit`, and `anti-sleep` for
@@ -204,7 +204,7 @@ rg --files --hidden .agents/skills -g SKILL.md | wc -l
 rg --files --hidden .agents/skills -g openai.yaml | wc -l
 ```
 
-Expected result for this revision: 57 skills and 57 metadata files.
+Expect one metadata file for each installed skill.
 
 ## Guidance Audit
 
