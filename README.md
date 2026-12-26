@@ -110,6 +110,7 @@ Use stack and infrastructure skills inside that loop as needed:
 - `alchemy` for infrastructure, local dev, CI stages, and deployment.
 - `simplify`, `systematic-debugging`, `review-swarm`, and
   `subagent-execution` as helper skills during implementation and review.
+- `independent-checker` for focused, read-only runtime/evidence verification of high-risk claims, not another gate for routine changes.
 
 The [Effect v4 skill](skills/stack/effect-v4/SKILL.md) includes focused references,
 examples, authored tests, and evaluation scenarios. Read its
@@ -203,7 +204,7 @@ rg --files --hidden .agents/skills -g SKILL.md | wc -l
 rg --files --hidden .agents/skills -g openai.yaml | wc -l
 ```
 
-Expected result for this revision: 55 skills and 55 metadata files.
+Expected result for this revision: 57 skills and 57 metadata files.
 
 ## Guidance Audit
 

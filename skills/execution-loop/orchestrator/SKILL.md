@@ -15,7 +15,7 @@ For an authorized dispatch, name one delivery owner, the source item, exact base
 
 Expect an executable result and proof through the real changed seam. Keep in-scope defects with the delivery owner. Use `reconcile-project` when state conflicts or a decision depends on freshness, not to replay unchanged history.
 
-Activate the project's required independent review when a concrete immutable head and evidence exist. A focused pre-edit review is useful only for a named dangerous boundary. Reviewers supply evidence; they do not grant edit or shipping authority.
+Activate the project's required independent review when a concrete immutable head and evidence exist. A focused pre-edit review is useful only for a named dangerous boundary. Reviewers supply evidence; they do not grant edit or shipping authority. For high-risk behavior, use [independent-checker](../independent-checker/SKILL.md) as the focused runtime/evidence part of that review, preferably alongside independent owner work. Do not add a redundant reviewer or universal gate.
 
 For each material finding, decide whether to fix before merge, accept within delegated risk authority, create a concrete follow-up, or ask the user about a genuine unresolved decision. A further review needs a named evidence gap.
 

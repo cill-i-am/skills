@@ -1,0 +1,4 @@
+interface:
+  display_name: "Independent Checker"
+  short_description: "Falsify high-risk claims through real entry points"
+  default_prompt: "Use $independent-checker to independently verify the highest-risk acceptance claim on the pinned candidate."

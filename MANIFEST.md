@@ -76,6 +76,7 @@ These support planning and delivery in either declared mode. Install the capabil
 - `systematic-debugging`
 - `subagent-execution`
 - `review-swarm`
+- `independent-checker`: use a focused independent runtime/evidence check for high-risk acceptance claims.
 - `simplify`
 - `worktree-isolation`
 
