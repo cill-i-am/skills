@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a concrete diff or file scope for evidenced defects and acceptance gaps.
+description: Review a diff, PR or file for concrete defects, including broad read-only reviews of runtime, data and security risks.
 ---
 
 # Code Review
@@ -13,6 +13,8 @@ Trace changed behaviour through callers, trust boundaries, persistence, error ha
 
 Report a finding only with a concrete location, reachable consequence, and supporting code path or observed reproduction. Distinguish missing evidence from a proven defect. Drop style preferences and speculative hardening; note out-of-scope work separately only when it is useful.
 
-For broad or high-risk changes, bounded independent subagents may inspect distinct concerns when useful. Avoid duplicate whole-diff reviews; synthesize their evidence yourself. Select runtime probes that can falsify important claims without external side effects.
+For broad or high-risk reviews, cover the relevant regressions, access and privacy, failure recovery, contract drift and test gaps. Give authorized independent reviewers distinct read-only scopes. Reconcile duplicates and recommend one disposition per defect under the project's policy. Recheck corrections against the revised head.
+
+For runtime claims, exercise the actual command or rendered interaction with a working control and a likely failure. Record the observed result and limits. Stop before a probe would write external data.
 
 Order findings by impact. Each needs the defect, evidence, location, and smallest correction direction; snippets are optional when they clarify. If no material defects are found, say so and identify meaningful verification limits. Review informs the delivery decision under the target repository’s execution policy, when configured; it does not grant merge authority.

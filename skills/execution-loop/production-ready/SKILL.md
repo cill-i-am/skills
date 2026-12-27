@@ -50,10 +50,9 @@ finding with its canonical disposition: Fix before merge, residual risk,
 follow-up, or human decision required. Confirm focused corrections were verified
 against the necessary delta.
 
-`code-review` and `simplify` are Build capabilities. One independent exact-head
-review is the normal Verify step. `review-swarm` is exceptional and must be
-explicitly requested or justified by broad, security/privacy-sensitive,
-data-affecting, or cross-boundary risk. Do not recursively invoke them here.
+Use the independent review of the exact revision. Reserve broader
+`code-review` coverage for explicit requests or material security, privacy,
+data or cross-boundary risks. Do not start a second review here.
 
 ### CI, Preview, And Watch
 

@@ -73,11 +73,8 @@ These support planning and delivery in either declared mode. Install the capabil
 - `production-ready`
 - `ci-watch`
 - `reconcile-project`
-- `systematic-debugging`
 - `subagent-execution`
-- `review-swarm`
 - `independent-checker`: use a focused independent runtime/evidence check for high-risk acceptance claims.
-- `simplify`
 - `worktree-isolation`
 
 Workflow structure:
@@ -123,14 +120,13 @@ resolves existing doc topology rather than forcing a root `CONTEXT.md`.
 These encode the current preferred TypeScript application stack. Treat all five
 as first-class bundled skills, not optional external add-ons:
 
-- `effect-ts`
 - `xstate-effect`
 - `effect-v4`
 - `tanstack-routing`
 - `tanstack-react-best-practices`
 - `app-forms`
 
-`xstate-effect` complements `effect-ts` for event-driven workflows using the
+`xstate-effect` complements `effect-v4` for event-driven workflows using the
  official `@xstate/effect` integration and Effect 4. Its routed references,
 examples, templates, and audit scripts cover modeling, services, actor ownership,
 UI, testing, and operations. Simple operations remain Effects. Read its
@@ -150,7 +146,6 @@ These encode the default infrastructure/deployment operating model:
 These support source-backed work outside the delivery loop:
 
 - `be-ambitious`
-- `research-prompt`
 - `deep-research`
 - `youtube-transcript`
 

@@ -11,7 +11,7 @@ If the outcome, acceptance criteria, boundaries, dependencies, and proof expecta
 
 Use `worktree-isolation` when the assignment needs an isolated lane. Preserve the exact dispatched base, one mutation owner, and unrelated local changes. An existing authorized lane can be reused after checking its state. Follow the repository's dependency and baseline checks.
 
-Build the smallest complete outcome through real seams. Use relevant engineering, debugging, and simplification skills as the changed surface warrants. Exercise the actual changed behavior early, then map acceptance claims to focused tests, runtime/artifact proof, or an explicit unproven external gate.
+Exercise the real entry point early. For a bug, reproduce the failure when possible, fix its cause and rerun the failing case. For cleanup, remove redundant work while preserving contracts and failure handling. Map acceptance claims to focused tests, observed behavior or an explicit unverified external dependency.
 
 Use the delivery route authorized for this task and repo, including a primary PR route. Check the exact head and required gates. If blocked, use only an authorized fallback; otherwise report the verified local head and blocker. Verify the selected destination and distinguish an open PR from a merge.
 
